@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 3 - Validar Formulário de Reserva de Hotel</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <header class="header-main">
+        <h1>Lógica de programação com JavaScript</h1>
+    </header>
+
+    <main class="main-content">
+        <h2>Exercício 3 - Validar Formulário de Reserva de Hotel</h2>
+
+        <div class="form-group">
+            <label for="nome_hospede">Nome do hóspede</label>
+            <input type="text" id="nome_hospede" placeholder="Digite o nome do hóspede aqui...">
+        </div>
+
+        <div class="form-group">
+            <label for="email">E-mail</label>
+            <input type="text" id="email" placeholder="Digite o e-mail aqui...">
+        </div>
+
+        <div class="form-group">
+            <label for="telefone">Telefone</label>
+            <input type="text" id="telefone" placeholder="Digite o telefone aqui...">
+        </div>
+
+        <div class="form-group">
+            <label for="data_entrada">Data de entrada</label>
+            <input type="date" id="data_entrada">
+        </div>
+
+        <div class="form-group">
+            <label for="data_saida">Data de saída</label>
+            <input type="date" id="data_saida">
+        </div>
+
+        <div class="form-group">
+            <label for="quantidade_hospedes">Quantidade de hóspedes</label>
+            <input type="text" id="quantidade_hospedes" placeholder="Digite a quantidade de hóspedes aqui...">
+        </div>
+
+        <div class="form-group">
+            <label for="tipo_quarto">Tipo de quarto</label>
+            <select id="tipo_quarto">
+                <option value="">-- selecione --</option>
+                <option value="Pequeno">Pequeno</option>
+                <option value="Médio">Médio</option>
+                <option value="Grande">Grande</option>
+            </select>
+        </div>
+
+        <button type="button" class="btn success" id="btn_confirmar">Confirmar Reserva</button>
+
+        <p id="resumo_reserva"></p>
+    </main>
+
+    <script>
+
+        const btnConfirmar = document.getElementById("btn_confirmar")
+
+        btnConfirmar.addEventListener("click", () => {
+
+            // Lista dos campos na ordem de validação (id e nome mostrado no alerta).
+            const campos = [
+                { id: "nome_hospede", nome: "NOME DO HÓSPEDE" },
+                { id: "email", nome: "E-MAIL" },
+                { id: "telefone", nome: "TELEFONE" },
+                { id: "data_entrada", nome: "DATA DE ENTRADA" },
+                { id: "data_saida", nome: "DATA DE SAÍDA" },
+                { id: "quantidade_hospedes", nome: "QUANTIDADE DE HÓSPEDES" },
+                { id: "tipo_quarto", nome: "TIPO DE QUARTO" }
+            ]
+
+            const resumo = document.getElementById("resumo_reserva")
+            resumo.innerHTML = ""
+
+            // Percorrendo os campos na ordem.
+            for (const item of campos) {
+                const campo = document.getElementById(item.id)
+
+                if (campo.value.trim() == "") {
+                    alert("Preencher o campo " + item.nome)
+                    campo.value = ""
+                    campo.focus()
+                    return
+                }
+            }
+
+            alert("Reserva realizada com sucesso!")
+
+            // Mostrando o resumo na tag <p>.
+            resumo.innerHTML =
+                "<strong>Resumo da reserva</strong><br>" +
+                "Hóspede: " + document.getElementById("nome_hospede").value.trim() + "<br>" +
+                "E-mail: " + document.getElementById("email").value.trim() + "<br>" +
+                "Telefone: " + document.getElementById("telefone").value.trim() + "<br>" +
+                "Data de entrada: " + document.getElementById("data_entrada").value + "<br>" +
+                "Data de saída: " + document.getElementById("data_saida").value + "<br>" +
+                "Quantidade de hóspedes: " + document.getElementById("quantidade_hospedes").value.trim() + "<br>" +
+                "Tipo de quarto: " + document.getElementById("tipo_quarto").value
+        })
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style.css">
+    <title>eventos e functions em javascript nativo</title>
+</head>
+<body>
+    <header class="header-main">
+        <h1>logica de programaçao com Javascript nativo</h1>
+    </header>
+    <main class="main-content">
+        <h2>3 exemplo : executando eventos e functions no javascript nativo</h2>
+        <div class="form-group">
+            <label for="opcoes">Selecione uma das opções:</label>
+            <select id="opcoes">
+                <option value="Bom dia!">Bom dia</option>
+                <option value="Boa tarde!">Boa tarde</option>
+                <option value="Boa noite!">Boa noite</option>
+            </select>
+        </div>
+        <button type="button" onclick="MostrarUmaMensagem()" class="btn success">Mostrar mensagem</button>
+
+    </main>
+
+    <script>
+        // roda quando o botao e clicado
+        function MostrarUmaMensagem() {
+            const opcao = document.getElementById("opcoes").value
+            alert(opcao)
+        }
+    </script>
+    
+</body>
+</html>

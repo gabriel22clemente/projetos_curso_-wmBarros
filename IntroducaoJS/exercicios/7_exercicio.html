@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../style.css">
+    <title>7 exercicio</title>
+</head>
+<body>
+    <header class="header-main">
+        <h1>logica de programaçao com javascript nativo</h1>
+    </header>
+    
+     <main class="main-content">
+        <h2>trabalho com (alert) do javascript , concatenaçao de variaveis e eventos (onchange).</h2>
+        <div class=" form-group">
+            <label for="exemplo_select">selecione uma das opçoes :</label>
+            <select id="exemplo_select"  onchange="selecionarValoresComParametros(this.value)">
+            <option value="">selecione</option>
+            <option value="vermelho - #ff0000">vermelho</option>
+            <option value="azul - #0000ff">azul</option>
+            <option value="verde - #008000">verde</option>
+            </select>
+        </div>
+     </main>
+
+     <script>
+        function selecionarValoresComParametros(cor_selecionada){
+            alert("voce selecionou a cor :"+ cor_selecionada)
+        }
+     </script>
+
+</body> 
+</html>     

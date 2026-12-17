@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exemplo 1 - Execução async/await</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <header class="header-main">
+        <a href="index.html"><h1>Lógica de programação com JavaScript</h1></a>
+    </header>
+
+    <main class="main-content">
+        <h2>Exemplo 1 - Execução async/await</h2>
+
+        <button type="submit" id="btn_iniciar" onclick="fazerPedido()" class="btn success">Iniciar Processo</button>
+        <p id="msg"></p>
+    </main>
+    <script>
+
+        const msg = document.getElementById("msg")
+
+        async function processarPedido() {
+            msg.innerHTML += "Iniciando os preparos<br>"
+
+            // simula um processamento demorado
+            await new Promise(resolve => setTimeout(resolve, 2000))
+
+            msg.innerHTML += "Comida finalizada, pode entregar<br>"
+        }
+
+        async function iniciarPedido() {
+            msg.innerHTML += "Enviando o pedido para a cozinha<br>"
+            await processarPedido()
+            msg.innerHTML += "Pedido pronto, chama o cliente<br>"
+        }
+
+        function fazerPedido() {
+            msg.innerHTML = "Fazendo o pedido<br>"
+            iniciarPedido()
+            msg.innerHTML += "Cliente pode fazer qualquer coisa<br>"
+        }
+
+    </script>
+</body>
+</html>

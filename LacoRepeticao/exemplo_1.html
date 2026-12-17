@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exemplo 1 - FOR</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <header class="header-main">
+        <a href="index.html"><h1>Lógica de programação com JavaScript</h1></a>
+    </header>
+
+    <main class="main-content">
+        <h2>Exemplo 1 - FOR</h2>
+        <div class="form-group">
+            <label for="frase">Digite uma frase</label>
+            <input type="text" id="frase" placeholder="Digite sua frase aqui...">
+        </div>
+        <div class="form-group">
+            <label for="repeticao">Quantidade de repetições</label>
+            <input type="text" id="repeticao" placeholder="Digite qtd de repetições...">
+        </div>
+        <p id="msg_for"></p>
+        <button type="submit" id="btn_repetir" class="btn success">REPETIR</button>
+
+    </main>
+    <script>
+
+        const btnRepetir = document.getElementById("btn_repetir")
+
+        const msg = document.getElementById("msg_for")
+
+        btnRepetir.addEventListener("click", () => {
+
+            const frase = document.getElementById("frase").value;
+            const repeticao = parseInt(document.getElementById("repeticao").value);
+            let resultadoFinal = ""
+
+            for (let i = 0; i < repeticao; i++) {
+                resultadoFinal = resultadoFinal + `${frase}<br>`
+            }
+
+            msg.innerHTML = resultadoFinal
+        })
+
+    </script>
+</body>
+</html>
