@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>captura de informaçoes digitadas</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <header class="header-main">
+        <h1>logica de programaçao com Javacript nativo</h1>
+    </header>
+    
+    <main class="main-content">
+        <h2> 1 exemplo - captura de informaçoes digitadas.</h2>
+
+        <div class=" form-group">
+            <label for="nome_usuario">digite seu Nome completo :</label>
+            <input type="text" id="nome_usuario" placeholder="Digite aqui...">
+        </div>
+
+        <div class="form-group">
+            <label for="email_usuario">Digite seu E-mail :</label>
+            <input type="email" id="email_usuario" placeholder="Digite aqui ...">
+        </div>
+
+        <button type="submit" class="bnt success" id="bnt_mostrar" onclick="MostrarDadossDigitados()">mostrar</button>
+    </main>
+
+    
+    <script>
+
+        // captura identificaçao do elemento na pagina HTML (botao)!
+        const bnt_mostrar = documento.getElementByid("bnt-mostrar")
+
+        //function restrita (privada) Javascript para execuçao de uma tarefa do botao!
+        bnt_mostrar.addEventListner("click", MostrarDadossDigitados)
+
+        //bnt_mostrar.addEventListener("mouseover, () => { ")
+        // alert ( "Passou o mouse no botao"! )
+        // } )
+
+        function MostrarDadossDigitados(){
+            const nome_completo =document.querySelector("#nome_usuario").value
+            const email_usuario = document.querySelector("#email_usuario").value
+
+            alert("nome_usuario" + nome_completo + "\nE-mail do usuario: " + email_usuario)
+        }
+
+    </script> 
+</body>
+</html>

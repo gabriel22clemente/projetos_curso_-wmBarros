@@ -1,0 +1,11 @@
+# Arquivos gerados pelo Python
+__pycache__/
+*.pyc
+
+# Arquivos criados pelas rotas de manipulação de arquivos
+arquivos/
+
+# Ambiente virtual e editor
+.venv/
+venv/
+.vscode/

@@ -1,0 +1,13 @@
+# services - Construção dos Conteiners no Docker!
+services:
+  web:
+    build: .
+    container_name: projeto_python_qui_20_15
+    ports:
+      - "5008:5008"
+    volumes:
+      - .:/app
+      - ./data:/app/data
+    environment:
+      - FLASK_APP=app.py
+    command: flask run --host=0.0.0.0 --port=5008 --reload

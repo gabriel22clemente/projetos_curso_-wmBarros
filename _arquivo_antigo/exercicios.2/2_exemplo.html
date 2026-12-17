@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header-main">
+        <h1>logica de programaçao com javascript Nativo</h1>
+    </header>
+    <main class="main-content">
+        <h2>2 exemplo - calcular valores.</h2>
+        <div class="form-columns">
+            <div class="form-column-item">
+                <div class="form-group">
+                 <label for="primeiro_valor">Digite o 1(primeiro) numero :</label>
+                 <input type="text" id="primeiro_valor" placeholder="digite aqui...">
+                </div>
+            </div>
+            <div class="form-column-item">
+                <div class="form-group">
+                   <label for="segundo_valor">Digite o 2(segundo) numero :</label>
+                 <input type="text" id="segundo_valor" placeholder="digite aqui..."> 
+                </div>
+            </div>
+        </div>
+        <button type="submit" class="btn success" id="btn-somar">SOMA</button>
+        <button type="submit" class="btn success" id="btn-subtrair">SUBTRAIR</button>
+        <button type="submit" class="btn success" id="btn-multiplicar">MULTIPLICAR</button>
+        <button type="submit" class="btn success" id="btn-dividir">DIVIDIR</button>
+
+        <br>
+
+        <!--receber o resultado do processamento do codigo Javascript-->
+        <strong id="return_msg"></strong>
+    </main>
+
+    <script>
+        //declarando todas as variaveis referentes aos botoes !
+
+        const bnt_somar = document.getElementById("btn-somar")
+        const bnt_subtrair = document.getElementById("btn-subtrair")
+        const bnt_multiplicar= document.getElementById("btn-multiplicar")
+        const bnt_dividir = document.getElementById("btn-dividir")
+
+        // declarando todas as variaveis para receber os valores digitados!
+        let numero_1
+        let numero_2
+        let resultado
+
+        // mensagem que sera apresentada no html apos a execuçao da operaçao matematica!
+        const msg_resultado = document.getElementById("return_msg")
+
+        // 1a execuçao matematica : soma!
+
+        bnt_somar.addEventListener("click",() =>{
+            numero_1 = document.getElementById("primeiro_valor").value
+            numero_2 = document.getElementById("segundo_valor").value
+
+            resultado = Number(numero_1) + Number(numero_2)
+
+            msg_resultado.innerHTML = `soma: ${resultado}`
+        })
+
+        //2a execuçao matematica : subtraçao!
+        bnt_subtrair.addEventListener("click", () => {
+            numero_1 = document.getElementById("primeiro_valor").value
+            numero_2 = document.getElementById("segundo_valor").value
+
+            resultado = Number(numero_1) - Number(numero_2)
+
+            msg_resultado.innerHTML= `subtrair: ${resultado}`
+        })
+
+        // 3a execuçao matematica : multiplicaçao!
+        bnt_multiplicar.addEventListener("click", () => {
+            numero_1 = document.getElementById("primeiro_valor").value
+            numero_2 = document.getElementById("segundo_valor").value 
+
+            resultado = Number(numero_1) * Number(numero_2)
+
+            msg_resultado.innerHTML= `multiplicar: ${resultado}`
+        })
+
+        //4a execuçao matematica : divisao!
+        bnt_dividir.addEventListener("click", () => {
+           numero_1 = document.getElementById("primeiro_valor").value
+            numero_2 = document.getElementById("segundo_valor").value 
+
+            resultado = Number(numero_1) / Number(numero_2)
+
+            msg_resultado.innerHTML= `dividir: ${resultado}` 
+        })
+    </script>
+    
+</body>
+</html>

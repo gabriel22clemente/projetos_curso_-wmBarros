@@ -1,50 +1,59 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Início - Práticas de JavaScript</title>
     <link rel="stylesheet" href="style.css">
+    <title>Banco de Conhecimento</title>
 </head>
 <body>
 
-    <header class="header-main">
-        <h1>Lógica de programação com Javascript</h1>
+    <header id="topo">
+        <h2>Banco de Conhecimento</h2>
     </header>
+     
+    <main id="container">
+        <div class="box-text">
+            <h2>Módulos do Curso</h2>
+            <ol>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+                <li>Python</li>
+                <li>Docker</li>
+            </ol>
+        </div>
 
-    <main class="main-content">
-        <h2>Módulos em andamento</h2>
-        
-        <div class="module-list">
-            <a href="IntroducaoJS/index.html" class="module-item modulo-habilitado">
-                <h3>Introdução ao Java Script</h3>
-            </a>
-            
-            <a href="ManipulacaoDOM/index.html" class="module-item modulo-habilitado">
-                <h3>Manipulação do DOM</h3>
-            </a>
-            
-            <a href="ValidacaoCampos/index.html" class="module-item modulo-habilitado">
-                <h3>Validações de Campos</h3>
-            </a>
-            
-            <a href="Condicionais/index.html" class="module-item modulo-habilitado">
-                <h3>Condicionais</h3>
-            </a>
-         
-            <a href="LacoRepeticao/index.html" class="module-item modulo-habilitado">
-                <h3>Laço de Repetição</h3>
-            </a>
-            
-            <a href="ArraysObjetos/index.html" class="module-item modulo-habilitado">
-                <h3>Arrays e Objetos</h3>
-            </a>
-            
-            <a href="FuncaoAsyncAwait/index.html" class="module-item modulo-habilitado">
-                <h3>Funções async/await</h3>
-            </a>
+        <div class="box-text">
+            <span class="title">O que é HTTP e HTTPS:</span>
+            <p>HTTP (Hypertext Transfer Protocol): É a versão básica. Ele envia as informações em "texto puro", o que significa que se alguém interceptar a sua conexão, poderá ler seus dados, senhas e cartões.</p>
+            <p>HTTPS (HTTP Secure): É a versão segura. Ele adiciona uma camada de criptografia (usando SSL/TLS) que embaralha as informações.</p>
+        </div>
+
+        <div class="box-text">
+            <span class="title">O que é IP:</span>
+            <p>Um endereço IP (Internet Protocol) é um número de identificação único atribuído a cada dispositivo conectado à internet. Ele funciona como o CEP ou o CPF do seu aparelho.</p>
+        </div>
+
+        <div class="box-text">
+            <span class="title">O que são portas:</span>
+            <p>No TI, as portas de rede são canais lógicos de comunicação. Pense no endereço IP como o endereço de um prédio, e na porta como o número do apartamento: ela garante que a informação vá exatamente para o aplicativo correto.</p>
+        </div>
+
+        <div class="box-text">
+            <span class="title">O que é Docker:</span>
+            <p>O Docker é uma plataforma de código aberto que permite empacotar e executar aplicativos em ambientes isolados chamados de contêineres. Ele resolve o famoso problema "na minha máquina funciona".</p>
+        </div>
+
+        <div class="box-text">
+            <span class="title">O que é container e imagem docker:</span>
+            <p>Uma Imagem Docker é um pacote estático e imutável que contém tudo para rodar um aplicativo. Já um Contêiner Docker é a instância em execução dessa imagem.</p>
         </div>
     </main>
-    
+
+    <footer id="final">
+        <p>Todos os direitos reservados 2026</p>
+    </footer>
+
 </body>
 </html>

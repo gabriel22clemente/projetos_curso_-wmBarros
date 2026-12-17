@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alterar Conteúdo HTML - JS Nativo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header-main">
+        <h1>Lógica de Programação com JavaScript Nativo</h1>
+    </header>
+
+    <main class="main-content">
+        <h2>3º Exemplo - Alterar conteúdo na página HTML</h2>
+
+        <!-- Parte 1: Boas-vindas -->
+        <div class="form-group">
+            <label for="nome_completo">Nome completo:</label>
+            <input type="text" id="nome_completo" placeholder="digite aqui...">
+        </div>
+        <button type="button" class="btn success" id="btn_mostrar_boas_vindas">Mostrar seja bem-vindo</button>
+
+        <p id="msg"></p>
+        <hr>
+
+        <!-- Parte 2: Formatar Estilo -->
+        <p id="titulo_alterar">Olá! Selecione uma configuração para modificar o estilo desse texto.</p>
+
+        <div class="form-group">
+            <label for="opcao_cor_texto">Selecione a cor do texto:</label>
+            <select id="opcao_cor_texto">
+                <option value="">Selecione</option>
+                <option value="blue">Azul</option>
+                <option value="red">Vermelho</option>
+                <option value="orange">Laranja</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="opcao_tamanho_texto">Selecione o TAMANHO do texto:</label>
+            <select id="opcao_tamanho_texto">
+                <option value="">Selecione</option>
+                <option value="12">12px</option>
+                <option value="14">14px</option>
+                <option value="16">16px</option>
+                <option value="20">20px</option>
+            </select>
+        </div>
+        <button type="button" id="btn_formatar_estilo" class="btn success">Formatar</button>
+
+        <hr>
+
+        <!-- Parte 3: Alternar CPF / CNPJ -->
+        <button type="button" id="btn_pessoa_fisica" class="btn success">Mostrar pessoa física</button>
+        <button type="button" id="btn_pessoa_juridica" class="btn success">Mostrar pessoa jurídica</button>
+
+        <div class="form-group" id="div_cpf" style="display: none;">
+            <label for="cpf">Digite o seu CPF:</label>
+            <input type="text" id="cpf" placeholder="digite aqui...">
+        </div>
+
+        <div class="form-group" id="div_cnpj" style="display: none;">
+            <label for="cnpj">Digite o seu CNPJ:</label>
+            <input type="text" id="cnpj" placeholder="Digite aqui...">
+        </div>
+    </main>
+
+    <script>
+        // Capturando elementos do DOM
+        const btnMostrar = document.getElementById("btn_mostrar_boas_vindas")
+        const msgMostrar = document.getElementById("msg")
+
+        const btnFormatarEstilo = document.getElementById("btn_formatar_estilo")
+        const tituloAlterar = document.getElementById("titulo_alterar") // Corrigido getAnimations -> getElementById
+
+        const btnMostrarCPF = document.getElementById("btn_pessoa_fisica")
+        const btnMostrarCNPJ = document.getElementById("btn_pessoa_juridica")
+
+        const divCPF = document.getElementById("div_cpf") // IDs únicos para as divs
+        const divCNPJ = document.getElementById("div_cnpj")
+
+        // Evento 1: Boas-vindas
+        btnMostrar.addEventListener("click", () => {
+            const nome = document.getElementById("nome_completo").value  
+            if (nome.trim() !== "") {
+                msgMostrar.innerHTML = `Seja bem-vindo(a), <strong>${nome}</strong>!`
+            } else {
+                msgMostrar.innerHTML = "Por favor, digite seu nome."
+            }
+        })
+
+        // Evento 2: Formatar Estilos
+        btnFormatarEstilo.addEventListener("click", () => {
+            const cor = document.getElementById("opcao_cor_texto").value // Corrigido erro de digitação (opçao -> opcao)
+            const tamanho = document.getElementById("opcao_tamanho_texto").value
+
+            if (cor) tituloAlterar.style.color = cor
+            if (tamanho) tituloAlterar.style.fontSize = tamanho + "px"
+        })
+
+        // Evento 3: Mostrar/Ocultar campos
+        btnMostrarCPF.addEventListener("click", () => {
+            divCPF.style.display = "block"
+            divCNPJ.style.display = "none"
+        })
+
+        btnMostrarCNPJ.addEventListener("click", () => {
+            divCNPJ.style.display = "block"
+            divCPF.style.display = "none"
+        })
+    </script>
+</body>
+</html>
